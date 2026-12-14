@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2498Print</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: rgba(18, 22, 33, 0.82);
+      --surface-2: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-focus: rgba(99, 102, 241, 0.75);
+      --text: #f3f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --ok: #34d399;
+      --err: #fb7185;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(650px circle at 15% 10%, rgba(99, 102, 241, 0.22), transparent 55%),
+        radial-gradient(550px circle at 85% 90%, rgba(34, 211, 238, 0.15), transparent 55%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 22px;
+      height: 22px;
+      color: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .field {
+      margin-top: 18px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .hint {
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    #pin {
+      padding-left: 42px;
+      padding-right: 48px;
+      letter-spacing: 0.28em;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #pin::placeholder {
+      letter-spacing: normal;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .toggle-pin {
+      position: absolute;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .toggle-pin:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      padding: 22px 16px;
+      border-radius: var(--radius);
+      border: 1.5px dashed rgba(255, 255, 255, 0.18);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.06);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .drop-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      display: grid;
+      place-items: center;
+    }
+
+    .drop-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .drop-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .step-btn {
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .step-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .step-btn:active {
+      transform: scale(0.96);
+    }
+
+    #copies {
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    #copies::-webkit-outer-spin-button,
+    #copies::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    #print {
+      margin-top: 22px;
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #4f46e5 55%, #0891b2);
+      box-shadow: 0 12px 28px var(--accent-glow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    #print:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(99, 102, 241, 0.48);
+    }
+
+    #print:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    #print:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #msg {
+      margin: 14px 0 0;
+      min-height: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: transparent;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    #msg:empty {
+      display: none;
+    }
+
+    #msg.is-ok {
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    #msg.is-err {
+      color: var(--err);
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+    }
+
+    #msg.is-busy {
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 22px 18px 20px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="brand">
+      <div class="brand-left">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1>2498Print</h1>
+          <p class="subtitle">Instant remote print</p>
+        </div>
+      </div>
+      <span class="badge">Ready</span>
+    </header>
+
+    <div class="field">
+      <label class="field-label" for="pin">
+        <span>Access PIN</span>
+        <span class="hint">4 digits</span>
+      </label>
+      <div class="input-wrap">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        <button type="button" class="toggle-pin" id="toggle-pin" aria-label="Show PIN">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Document</span>
+        <span class="hint">PDF, JPG, PNG · max 4 MB</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="file">
+        <input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png">
+        <div class="drop-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <span class="drop-title" id="file-name">Tap to choose a file</span>
+        <span class="drop-sub" id="file-meta">or drag &amp; drop here</span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="copies">
+        <span>Copies</span>
+        <span class="hint">1 to 5</span>
+      </label>
+      <div class="stepper">
+        <button type="button" class="step-btn" id="dec" aria-label="Decrease copies">−</button>
+        <input id="copies" type="number" min="1" max="5" value="1">
+        <button type="button" class="step-btn" id="inc" aria-label="Increase copies">+</button>
+      </div>
+    </div>
+
+    <button id="print" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+      <span>Send to Printer</span>
+    </button>
+
+    <p id="msg" role="status"></p>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Pure UI helpers (file preview, stepper, PIN visibility, status badge color)
+    $("toggle-pin").onclick = () => {
+      const p = $("pin");
+      p.type = p.type === "password" ? "text" : "password";
+    };
+
+    const showFile = (f) => {
+      if (!f) {
+        $("file-name").textContent = "Tap to choose a file";
+        $("file-meta").textContent = "or drag & drop here";
+        return;
+      }
+      $("file-name").textContent = f.name;
+      const mb = (f.size / (1024 * 1024)).toFixed(2);
+      $("file-meta").textContent = `${mb} MB selected`;
+    };
+    $("file").addEventListener("change", () => showFile($("file").files[0]));
+    $("dropzone").addEventListener("dragover", (e) => { e.preventDefault(); $("dropzone").classList.add("dragover"); });
+    $("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("dragover"));
+    $("dropzone").addEventListener("drop", () => $("dropzone").classList.remove("dragover"));
+
+    const clampCopies = (n) => Math.min(5, Math.max(1, Number(n) || 1));
+    $("dec").onclick = () => { $("copies").value = clampCopies(Number($("copies").value) - 1); };
+    $("inc").onclick = () => { $("copies").value = clampCopies(Number($("copies").value) + 1); };
+
+    const setMsgState = (state) => {
+      $("msg").className = state ? `is-${state}` : "";
+    };
+
+    // Original core logic (unchanged)
+    try { $("pin").value = localStorage.getItem("pin") || ""; } catch {}
+    $("print").onclick = async () => {
+      const file = $("file").files[0];
+      if (!file) { setMsgState("err"); return ($("msg").textContent = "Choose a file"); }
+      if (file.size > 4 * 1024 * 1024) { setMsgState("err"); return ($("msg").textContent = "File must be up to 4 MB"); }
+      const form = new FormData();
+      form.append("file", file);
+      form.append("copies", $("copies").value);
+      $("print").disabled = true;
+      setMsgState("busy");
+      $("msg").textContent = "Sending...";
+      try {
+        const res = await fetch("/api/print", { method: "POST", headers: { "x-pin": $("pin").value }, body: form });
+        const { message } = await res.json();
+        setMsgState(res.ok ? "ok" : "err");
+        $("msg").textContent = message;
+        if (res.ok) try { localStorage.setItem("pin", $("pin").value); } catch {}
+      } catch {
+        setMsgState("err");
+        $("msg").textContent = "Could not reach the server";
+      }
+      $("print").disabled = false;
+    };
+  </script>
+</body>
+</html>
